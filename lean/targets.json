@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a2d5e2bc0f325cbfdf8e15d0c45c16fc553fb22cef50e719567eb6c30183b8c9",
-      "source": {
-        "revision": "b044dbf8090b9d2fe9365041cb8553ede2cf97fb",
-        "path": "README.md",
-        "sha256": "7ee3890d634df16adc022ce670f8644e3db5103c2c7b3bfd6820c76d5971fd6e",
-        "authors": [
-          "D. H. Lehmer"
-        ],
-        "locator": "Printed p. 476, section 13, second paragraph, read with the problem statement in the first paragraph and the search on pp. 476–477.",
-        "prior_credit": "Lehmer reported a tenth-degree example above the cutoff on printed p. 477. Mossinghoff, Rhin and Wu computed minima in each even degree through 54 for primitive irreducible noncyclotomic integer polynomials."
-      },
       "reading": {
         "en": {
           "statement": "Can the Mahler measure of a monic polynomial $f\\in\\mathbb{Z}[X]$ lie in the following open interval?\n$$1<M(f)<\\frac{147}{125}=1.176$$\nIf $\\alpha_1,\\ldots,\\alpha_d$ are the complex roots of $f$, counted with multiplicity, then\n$$M(f)=\\prod_{j=1}^{d}\\max\\{1,|\\alpha_j|\\}$$",
@@ -35,7 +23,43 @@
           "title": "Lehmer 的 Mahler 测度问题（1933 年固定门槛）",
           "value": "形式化固定了 Lehmer 1933 年检索所用的精确端点。证明给出低于该门槛的见证，否证则排除任意次数的多项式在此区间内取值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "首一常数一和 X−1 的测度恰为一，均被严格下界排除。恰等于 147/125 的值也被上界排除。模长恰为一的根可出现在候选中，其乘积因子为一。零多项式被首一性排除。",
+        "correspondence": {
+          "conclusion": "此题断言至少存在一个首一整系数多项式，其 Mahler 测度严格介于一和 147/125 之间。Lean 两个严格不等式都约束同一个候选。它的否定排除每个有限次数的候选。",
+          "correspondence": "原刊见证给出 1<M(f)<1+ε<1+0.176=147/125。反向给定区间内的 f，取 ε 为 M(f)−1 与 22/125 的中点，便有 0<ε<0.176 且 M(f)<1+ε。即使把原刊 between 的上端解释为可取等，同一严格门槛仍由 M(f)≤1+ε<147/125 得到。",
+          "definitions": "原刊的 Ω 是单位圆外各根之积的绝对值。由复数绝对值的乘法性，这等于这些根的模长之积。对模不超过一的根插入因子一，得到稿件的逐根最大值乘积。Lean 把系数嵌入复数并用根多重集，首一性使其首项系数范数因子为一。",
+          "hypotheses": "原刊写作 f(x)=xʳ+a₁xʳ⁻¹+⋯+aᵣ，且各 aᵢ 是整数。Lean 的 ℤ[X] 与 f.Monic 表达同一系数环及首项条件。正 ε 的条件在消去辅助变量时由 M(f)>1 保留。",
+          "reviewer": "site-review-ojZJPqSN_YoIAtzn-K7px4CJ80jsOSbrMKk2zkhzHWs",
+          "scope": "次数在原问和 Lean 中均无上限。公开题 6189 对每个正 ε 要求见证，可取 ε=22/125 得到固定门槛候选，并用测度小于二时首项系数为正负一的事实取得首一候选。固定门槛的一条见证只保证比其测度差更宽的容差。",
+          "source_statement": "逐字核对 1933 年原刊印刷第 476 页第 13 节第二段的 “Whether or not the problem has a solution for ε < 0.176 we do not know.” 第一段给出正 ε、首一整系数多项式和单位圆外根乘积。第 476 至 477 页随即寻找单个尽量小的 Ω 值，支持在所给 ε 范围内寻找一组见证。"
+        },
+        "dependencies": "数学对应只用首一多项式在复数上的带重数分解、绝对值的乘法性和实数序上的中点。Mathlib 中的系数映射、根多重集与实数乘积直接承载定义。原刊检索及后续计算提供历史背景与归功。",
+        "domains": "见证属于 ℤ[X]，系数映入 ℂ 后在复数域分解，模长、乘积及比较属于 ℝ。整数到复数的嵌入保持首项系数和次数。若需要去零根或单位根，可分别除去 X 或相应分圆因子，余下因子仍首一整系数且测度相同。",
+        "evidence": {
+          "audit_sha256": "870058ca37da2b960ce44c6c8bf6753326df2f1c77dfd4672f505832e223a33c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "240c9beb1faa3fa6cc8704eebf84c3ddd769a3781aa4f425748a6a5504c08687"
+        },
+        "nonvacuity": "X−2 是首一整系数多项式且测度为二，说明严格下界可达成，同时显示上界仍有实质约束。原刊十次多项式 L 在 147/125 处为负，在 1.176280819 处为正，故有一根大于门槛，M(L) 也大于门槛。候选例子及有限次数结果均未裁决全次数的存在性。",
+        "preparer": "site-publication-b044dbf8090b9d2fe9365041cb8553ede2cf97fb",
+        "reviewer": "site-review-ojZJPqSN_YoIAtzn-K7px4CJ80jsOSbrMKk2zkhzHWs",
+        "source_sha256": "7ee3890d634df16adc022ce670f8644e3db5103c2c7b3bfd6820c76d5971fd6e",
+        "target_digest": "a2d5e2bc0f325cbfdf8e15d0c45c16fc553fb22cef50e719567eb6c30183b8c9"
+      },
+      "source": {
+        "authors": [
+          "D. H. Lehmer"
+        ],
+        "locator": "Printed p. 476, section 13, second paragraph, read with the problem statement in the first paragraph and the search on pp. 476–477.",
+        "path": "README.md",
+        "prior_credit": "Lehmer reported a tenth-degree example above the cutoff on printed p. 477. Mossinghoff, Rhin and Wu computed minima in each even degree through 54 for primitive irreducible noncyclotomic integer polynomials.",
+        "revision": "b044dbf8090b9d2fe9365041cb8553ede2cf97fb",
+        "sha256": "7ee3890d634df16adc022ce670f8644e3db5103c2c7b3bfd6820c76d5971fd6e"
+      },
+      "state": "ready",
+      "target_digest": "a2d5e2bc0f325cbfdf8e15d0c45c16fc553fb22cef50e719567eb6c30183b8c9"
     }
   }
 }
