@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-013532-99FE-MonicMahlerMeasureBelowLehmerCutoff",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a2d5e2bc0f325cbfdf8e15d0c45c16fc553fb22cef50e719567eb6c30183b8c9",
+      "source": {
+        "revision": "0e3d7df302d32fbad291575bc2b8bfb2c6406800",
+        "path": "README.md",
+        "sha256": "cdc6010af5507b5e620cfe1ecd97ca55c44b95a20acf9bba5e1d5bc42f232c1d",
+        "authors": [
+          "D. H. Lehmer"
+        ],
+        "locator": "Printed p. 476, section 13, second paragraph, read with the problem statement in the first paragraph and the search on pp. 476–477.",
+        "prior_credit": "Lehmer reported a tenth-degree example above the cutoff on printed p. 477. Mossinghoff, Rhin and Wu computed minima in each even degree through 54 for primitive irreducible noncyclotomic integer polynomials."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can the Mahler measure of a monic polynomial $f\\in\\mathbb{Z}[X]$ lie in the following open interval?\n$$1<M(f)<\\frac{147}{125}=1.176$$\nIf $\\alpha_1,\\ldots,\\alpha_d$ are the complex roots of $f$, counted with multiplicity, then\n$$M(f)=\\prod_{j=1}^{d}\\max\\{1,|\\alpha_j|\\}$$",
+          "title": "Lehmer’s Mahler measure problem at the 1933 cutoff",
+          "value": "The formalization fixes the exact endpoints of Lehmer’s 1933 search. A proof gives a witness below the stated cutoff, and a disproof excludes that interval in every degree."
+        },
+        "zh": {
+          "statement": "首一整系数多项式 $f\\in\\mathbb{Z}[X]$ 的 Mahler 测度能否落在以下开区间内？\n$$1<M(f)<\\frac{147}{125}=1.176$$\n设 $\\alpha_1,\\ldots,\\alpha_d$ 为 $f$ 的复根，按重数计，则\n$$M(f)=\\prod_{j=1}^{d}\\max\\{1,|\\alpha_j|\\}$$",
+          "title": "Lehmer 的 Mahler 测度问题（1933 年固定门槛）",
+          "value": "形式化固定了 Lehmer 1933 年检索所用的精确端点。证明给出低于该门槛的见证，否证则排除任意次数的多项式在此区间内取值。"
+        }
+      }
+    }
+  }
 }
